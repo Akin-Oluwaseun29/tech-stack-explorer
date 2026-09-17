@@ -3,7 +3,8 @@ import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { ProjectCard } from "@/components/project-card";
 
-const description = "Selected product design, brand identity and front-end projects.";
+const description =
+  "Performance and lifecycle marketing projects — campaigns, funnels and retention work, start to finish.";
 
 export const Route = createFileRoute("/work/")({
   head: () => ({
@@ -30,7 +31,21 @@ function WorkIndex() {
         {description}
       </p>
 
-      <div className="mt-16 grid gap-16 sm:grid-cols-2">
+      <section className="mt-20">
+        <div className="hairline pt-6">
+          <h2 className="eyebrow">What I do</h2>
+        </div>
+        <div className="mt-12 grid gap-10 sm:grid-cols-3">
+          {profile.services.map((s) => (
+            <div key={s.title}>
+              <h3 className="font-display text-2xl">{s.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="mt-20 grid gap-16 sm:grid-cols-2">
         {projects.map((project, i) => (
           <ProjectCard key={project.slug} project={project} index={i} />
         ))}
