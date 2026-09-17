@@ -79,8 +79,8 @@ function ProjectDetail() {
 
         <div className="hairline pt-6">
           <div className="max-w-2xl space-y-6">
-            {project.body.map((p) => (
-              <p key={p} className="text-base leading-relaxed text-muted-foreground">
+            {project.body.map((p, i) => (
+              <p key={i} className="text-base leading-relaxed text-muted-foreground">
                 {p}
               </p>
             ))}
@@ -88,8 +88,8 @@ function ProjectDetail() {
 
           <h2 className="mt-14 eyebrow">Outcomes</h2>
           <ul className="mt-5 space-y-3">
-            {project.outcomes.map((o) => (
-              <li key={o} className="flex gap-3 text-sm">
+            {project.outcomes.map((o, i) => (
+              <li key={i} className="flex gap-3 text-sm">
                 <span className="text-primary">—</span>
                 {o}
               </li>
