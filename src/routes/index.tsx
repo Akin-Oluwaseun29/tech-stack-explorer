@@ -1,24 +1,91 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { profile } from "@/data/profile";
+import { featuredProjects } from "@/data/projects";
+import { ProjectCard } from "@/components/project-card";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: `${profile.name} — ${profile.role}` },
+      { name: "description", content: profile.tagline },
+      { property: "og:title", content: `${profile.name} — ${profile.role}` },
+      { property: "og:description", content: profile.tagline },
+      { property: "og:url", content: "/" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: profile.name,
+          jobTitle: profile.role,
+          email: `mailto:${profile.email}`,
+        }),
+      },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <section className="mx-auto max-w-6xl px-6 pt-24 pb-20 sm:pt-36">
+        <p className="eyebrow">{profile.available}</p>
+        <h1 className="mt-6 max-w-4xl font-display text-5xl leading-[1.05] tracking-tight sm:text-7xl lg:text-8xl">
+          {profile.role.split("&")[0].trim()}
+          <span className="italic text-primary"> &amp; </span>
+          {profile.role.split("&")[1]?.trim() ?? ""}
+        </h1>
+        <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground">
+          {profile.tagline}
+        </p>
+        <div className="mt-10 flex flex-wrap items-center gap-8">
+          <Link
+            to="/work"
+            className="border-b border-primary pb-1 text-sm text-primary transition-opacity hover:opacity-70"
+          >
+            See selected work
+          </Link>
+          <span className="eyebrow">{profile.location}</span>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6">
+        <div className="hairline flex items-baseline justify-between pt-6">
+          <h2 className="eyebrow">Selected work</h2>
+          <Link
+            to="/work"
+            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            All projects
+          </Link>
+        </div>
+
+        <div className="mt-12 grid gap-16 sm:grid-cols-2">
+          {featuredProjects.map((project, i) => (
+            <div key={project.slug} className={i === 0 ? "sm:col-span-2" : undefined}>
+              <ProjectCard project={project} index={i} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto mt-32 max-w-6xl px-6">
+        <div className="hairline pt-6">
+          <h2 className="eyebrow">What I do</h2>
+        </div>
+        <div className="mt-12 grid gap-10 sm:grid-cols-3">
+          {profile.services.map((s) => (
+            <div key={s.title}>
+              <h3 className="font-display text-2xl">{s.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }
