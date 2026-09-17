@@ -33,9 +33,14 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <section className="mx-auto max-w-6xl px-6 pt-24 pb-20 sm:pt-36">
-        <p className="eyebrow">{profile.available}</p>
-        <h1 className="mt-6 max-w-4xl font-display text-5xl leading-[1.05] tracking-tight sm:text-7xl lg:text-8xl">
+      <section className="mx-auto max-w-6xl px-6 pt-24 pb-20 text-center sm:pt-32">
+        <img
+          src={portrait}
+          alt={`Portrait of ${profile.name}`}
+          className="mx-auto h-48 w-48 rounded-full object-cover sm:h-56 sm:w-56"
+        />
+        <p className="eyebrow mt-10">{profile.available}</p>
+        <h1 className="mx-auto mt-6 max-w-4xl font-display text-5xl leading-[1.05] tracking-tight sm:text-7xl lg:text-8xl">
           {profile.role.split("&").map((part, i) => (
             <span key={part}>
               {i > 0 && <span className="italic text-primary"> &amp; </span>}
@@ -43,10 +48,10 @@ function Home() {
             </span>
           ))}
         </h1>
-        <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground">
+        <p className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-muted-foreground">
           {profile.tagline}
         </p>
-        <div className="mt-10 flex flex-wrap items-center gap-8">
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-8">
           <Link
             to="/work"
             className="border-b border-primary pb-1 text-sm text-primary transition-opacity hover:opacity-70"
