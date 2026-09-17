@@ -51,14 +51,19 @@ function Home() {
         <p className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-muted-foreground">
           {profile.tagline}
         </p>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-8">
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <Link
             to="/work"
-            className="border-b border-primary pb-1 text-sm text-primary transition-opacity hover:opacity-70"
+            className="rounded-full bg-primary px-8 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80"
           >
-            See selected work
+            See my works
           </Link>
-          <span className="eyebrow">{profile.location}</span>
+          <Link
+            to="/contact"
+            className="rounded-full border border-border px-8 py-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
+          >
+            Contact me
+          </Link>
         </div>
       </section>
 
