@@ -3,10 +3,10 @@
  */
 export const profile = {
   name: "Your Name",
-  role: "Product designer & front-end developer",
+  role: "Performance & Lifecycle Marketer",
   location: "Lagos, Nigeria",
   tagline:
-    "I design and build digital products that feel considered — clear structure, honest typography, nothing decorative for its own sake.",
+    "I plan and run performance and lifecycle campaigns that turn first clicks into loyal, paying customers — measured and improved at every step.",
   email: "hello@example.com",
   available: "Available for select freelance work",
   intro: [
@@ -14,9 +14,9 @@ export const profile = {
     "A second paragraph on how you work: your process, who you work best with, and what people say after working with you.",
   ],
   services: [
-    { title: "Product design", detail: "End-to-end interface work, from first sketch to shipped build." },
-    { title: "Brand identity", detail: "Marks, palettes and type systems that survive real-world use." },
-    { title: "Front-end build", detail: "Accessible, fast React interfaces built from the design system out." },
+    { title: "Performance marketing", detail: "Paid acquisition and growth campaigns, planned and run against clear revenue targets." },
+    { title: "Lifecycle & retention", detail: "Onboarding, email and re-engagement flows that move customers from first touch to loyal repeat buyer." },
+    { title: "Analytics & experimentation", detail: "Funnel tracking, A/B tests and reporting that show exactly what is working and what to fix next." },
   ],
   skills: [
     "Interface design",
