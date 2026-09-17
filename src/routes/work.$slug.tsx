@@ -98,16 +98,18 @@ function ProjectDetail() {
         </div>
       </div>
 
-      <div className="hairline mt-24 pt-6">
-        <p className="eyebrow">Next project</p>
-        <Link
-          to="/work/$slug"
-          params={{ slug: next.slug }}
-          className="mt-3 inline-block font-display text-4xl transition-colors hover:text-primary sm:text-5xl"
-        >
-          {next.title}
-        </Link>
-      </div>
+      {next && (
+        <div className="hairline mt-24 pt-6">
+          <p className="eyebrow">Next project</p>
+          <Link
+            to="/work/$slug"
+            params={{ slug: next.slug }}
+            className="mt-3 inline-block font-display text-4xl transition-colors hover:text-primary sm:text-5xl"
+          >
+            {next.title}
+          </Link>
+        </div>
+      )}
     </article>
   );
 }

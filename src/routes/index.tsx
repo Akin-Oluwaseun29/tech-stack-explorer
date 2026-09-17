@@ -35,9 +35,12 @@ function Home() {
       <section className="mx-auto max-w-6xl px-6 pt-24 pb-20 sm:pt-36">
         <p className="eyebrow">{profile.available}</p>
         <h1 className="mt-6 max-w-4xl font-display text-5xl leading-[1.05] tracking-tight sm:text-7xl lg:text-8xl">
-          {profile.role.split("&")[0].trim()}
-          <span className="italic text-primary"> &amp; </span>
-          {profile.role.split("&")[1]?.trim() ?? ""}
+          {profile.role.split("&").map((part, i) => (
+            <span key={part}>
+              {i > 0 && <span className="italic text-primary"> &amp; </span>}
+              {part.trim()}
+            </span>
+          ))}
         </h1>
         <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground">
           {profile.tagline}
