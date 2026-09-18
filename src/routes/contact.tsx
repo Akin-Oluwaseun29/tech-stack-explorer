@@ -29,7 +29,23 @@ function Contact() {
         roughly what you have to spend, and I'll reply within two working days.
       </p>
 
-      <div className="mt-16 grid gap-12 sm:grid-cols-2">
+      <div className="hairline mt-16 bg-secondary/40 p-8 sm:p-10">
+        <h2 className="eyebrow">Book a call</h2>
+        <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
+          Want to talk it through first? Pick a time that suits you — a quick
+          30 minutes is enough to see if we're a good fit.
+        </p>
+        <a
+          href={profile.bookingUrl}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="mt-6 inline-block rounded-full bg-primary px-8 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+        >
+          {profile.bookingLabel} ↗
+        </a>
+      </div>
+
+      <div className="mt-12 grid gap-12 sm:grid-cols-2">
         <div className="hairline pt-6">
           <h2 className="eyebrow">Email</h2>
           <a
