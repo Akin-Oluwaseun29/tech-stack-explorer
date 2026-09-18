@@ -1,7 +1,9 @@
-import project1 from "@/assets/project-1.jpg";
-import project2 from "@/assets/project-2.jpg";
-import project3 from "@/assets/project-3.jpg";
-import project4 from "@/assets/project-4.jpg";
+import projectNectarEmail from "@/assets/project-nectar-email.jpg";
+import projectCourseEmail from "@/assets/project-course-email.jpg";
+import projectAdesaAds from "@/assets/project-adesa-ads.jpg";
+import projectFabtopsAds from "@/assets/project-fabtops-ads.jpg";
+import projectAdesaStrategy from "@/assets/project-adesa-strategy.jpg";
+import projectFabtopsStrategy from "@/assets/project-fabtops-strategy.jpg";
 
 export type Project = {
   slug: string;
@@ -21,77 +23,121 @@ export type Project = {
 };
 
 /**
- * SAMPLE CONTENT — replace with real projects.
- * Everything below is placeholder text.
+ * Case studies. Client names and services are real; the narrative text,
+ * years and outcome metrics are DRAFTS — replace with real details.
  */
 export const projects: Project[] = [
   {
-    slug: "orbit-banking",
-    title: "Orbit Banking",
-    summary: "A dark-first mobile banking app rebuilt around one-tap transfers.",
-    year: "2026",
-    role: "Product design, prototyping",
-    client: "Sample client",
-    tags: ["Product", "Mobile", "Design system"],
-    image: project1,
-    imageAlt: "Dark mobile banking app screens with amber accents beside two cards",
-    featured: true,
-    body: [
-      "Sample case study text. Describe the problem you were handed: what was broken, who it affected, and what the business needed from a fix.",
-      "Then describe the work. Research, the ideas you tried, what you threw away, and the reasoning behind the direction you shipped.",
-      "Close with how it landed and what you would do differently next time.",
-    ],
-    outcomes: ["Sample metric", "Sample metric", "Sample metric"],
-  },
-  {
-    slug: "halfmoon-identity",
-    title: "Halfmoon Identity",
-    summary: "Geometric brand identity and print system for a design studio.",
+    slug: "nectar-beauty-hub-email-marketing",
+    title: "Nectar Beauty Hub — Email Marketing",
+    summary:
+      "Campaigns and automated flows that turned one-time beauty shoppers into repeat customers.",
     year: "2025",
-    role: "Identity, art direction",
-    client: "Sample client",
-    tags: ["Branding", "Print"],
-    image: project2,
-    imageAlt: "Cream stationery set with charcoal and amber geometric marks",
+    role: "Email marketing, lifecycle",
+    client: "Nectar Beauty Hub",
+    tags: ["Email marketing", "E-commerce"],
+    image: projectNectarEmail,
+    imageAlt:
+      "Laptop showing a polished beauty-brand promotional email beside skincare products and flowers",
     featured: true,
     body: [
-      "Sample case study text. Explain the brief and the constraints you designed inside.",
-      "Show how the mark, palette and typography were built, and how they hold together across print and screen.",
+      "Draft case study text. Set up the brief: what Nectar Beauty Hub's email programme looked like before, and what the business needed it to do.",
+      "Describe the work: the campaigns and automated flows you built, the segments you introduced, and how the copy and offers were shaped.",
+      "Close with how the numbers moved and what you would push further next time.",
     ],
-    outcomes: ["Sample metric", "Sample metric"],
+    outcomes: ["Draft metric", "Draft metric", "Draft metric"],
   },
   {
-    slug: "signal-analytics",
-    title: "Signal Analytics",
-    summary: "A calm analytics dashboard for teams who hate dashboards.",
+    slug: "course-creator-email-marketing",
+    title: "Course Creator — Email Marketing",
+    summary:
+      "A launch sequence and nurture emails that moved subscribers from free content to enrolled students.",
     year: "2025",
-    role: "UX, interface design",
-    client: "Sample client",
-    tags: ["Web app", "Data"],
-    image: project3,
-    imageAlt: "Dark analytics dashboard with amber charts on a laptop in a dim room",
-    featured: true,
-    body: [
-      "Sample case study text. Set out what people were trying to answer and why the old tool got in the way.",
-      "Describe the information hierarchy you settled on and how you tested it.",
-    ],
-    outcomes: ["Sample metric", "Sample metric"],
-  },
-  {
-    slug: "matte-packaging",
-    title: "Matte Packaging",
-    summary: "Unboxing system for a small-batch homeware label.",
-    year: "2024",
-    role: "Packaging, photography direction",
-    client: "Sample client",
-    tags: ["Packaging", "Art direction"],
-    image: project4,
-    imageAlt: "Three matte charcoal boxes with amber tape under dramatic light",
+    role: "Email marketing, launches",
+    client: "Course creator",
+    tags: ["Email marketing", "Launch"],
+    image: projectCourseEmail,
+    imageAlt: "Laptop showing a course welcome email beside a notebook with launch plans",
     featured: false,
     body: [
-      "Sample case study text. Cover the material choices, the cost limits, and how the system scales across product sizes.",
+      "Draft case study text. Introduce the creator, the course, and the audience they were trying to convert.",
+      "Walk through the sequence: how the launch was paced, what each email had to earn, and where the copy carried the sale.",
     ],
-    outcomes: ["Sample metric"],
+    outcomes: ["Draft metric", "Draft metric"],
+  },
+  {
+    slug: "adesa-energy-meta-ads",
+    title: "Adesa Energy — Meta Ads",
+    summary:
+      "Paid campaigns on Facebook and Instagram that put the brand in front of the right buyers and kept cost per result falling.",
+    year: "2025",
+    role: "Media buying, Meta Ads",
+    client: "Adesa Energy",
+    tags: ["Meta Ads", "Performance"],
+    image: projectAdesaAds,
+    imageAlt: "Laptop showing a Meta Ads Manager dashboard with rising performance charts",
+    featured: true,
+    body: [
+      "Draft case study text. Explain the starting point: audiences, budget, and what the campaigns had to deliver for the business.",
+      "Describe the build: campaign structure, audience testing, creative angles, and how spend was reallocated as results came in.",
+      "Close with performance over time and what the next test would be.",
+    ],
+    outcomes: ["Draft metric", "Draft metric", "Draft metric"],
+  },
+  {
+    slug: "fabtops-meta-ads",
+    title: "Fabtops — Meta Ads",
+    summary:
+      "Direct-response ads built to sell product on sight — tested, iterated and scaled across placements.",
+    year: "2025",
+    role: "Media buying, creative testing",
+    client: "Fabtops",
+    tags: ["Meta Ads", "E-commerce"],
+    image: projectFabtopsAds,
+    imageAlt: "Smartphone showing a product ad beside printed ad concept cards and textiles",
+    featured: false,
+    body: [
+      "Draft case study text. Set out what Fabtops was selling, who the ads were for, and the target return on spend.",
+      "Show how the ads were tested: hooks, formats and offers, and which combinations earned budget.",
+    ],
+    outcomes: ["Draft metric", "Draft metric"],
+  },
+  {
+    slug: "adesa-media-creative-strategy",
+    title: "Adesa Media — Creative Strategy",
+    summary:
+      "Positioning, angles and messaging that gave every channel a clear story to tell.",
+    year: "2025",
+    role: "Creative strategy, messaging",
+    client: "Adesa Media",
+    tags: ["Creative strategy", "Messaging"],
+    image: projectAdesaStrategy,
+    imageAlt: "Campaign moodboard wall with concepts, colour swatches and messaging notes",
+    featured: true,
+    body: [
+      "Draft case study text. Start with the strategic problem: how the brand was being read, and the gap between that and how it wanted to be read.",
+      "Explain the thinking: the positioning chosen, the angles explored and discarded, and the message hierarchy that came out of it.",
+      "Close with how the strategy showed up across channels and what it unlocked for the paid and email work.",
+    ],
+    outcomes: ["Draft metric", "Draft metric"],
+  },
+  {
+    slug: "fabtops-creative-strategy",
+    title: "Fabtops — Creative Strategy",
+    summary:
+      "The concepts and ad angles behind the campaigns — built to stop the scroll and sell the product.",
+    year: "2025",
+    role: "Creative strategy, ad concepts",
+    client: "Fabtops",
+    tags: ["Creative strategy", "Advertising"],
+    image: projectFabtopsStrategy,
+    imageAlt: "Table covered with printed campaign concepts, ad headlines and audience notes",
+    featured: false,
+    body: [
+      "Draft case study text. Describe the brief and the audience insight the creative was built around.",
+      "Show how the concepts were developed and which angles the audience responded to, and how that fed the ads.",
+    ],
+    outcomes: ["Draft metric", "Draft metric"],
   },
 ];
 
