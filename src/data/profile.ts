@@ -14,9 +14,10 @@ export const profile = {
     "A second paragraph on how you work: your process, who you work best with, and what people say after working with you.",
   ],
   services: [
-    { title: "Performance marketing", detail: "Paid acquisition and growth campaigns, planned and run against clear revenue targets." },
-    { title: "Lifecycle & retention", detail: "Onboarding, email and re-engagement flows that move customers from first touch to loyal repeat buyer." },
-    { title: "Analytics & experimentation", detail: "Funnel tracking, A/B tests and reporting that show exactly what is working and what to fix next." },
+    { title: "Media buying", detail: "Paid campaigns planned, launched and optimised across channels, with spend aimed squarely at return." },
+    { title: "Email marketing", detail: "Campaigns and automated flows that nurture leads and bring customers back to buy again." },
+    { title: "Copywriting", detail: "Clear, persuasive copy for ads, landing pages and emails — written to convert, not just to read." },
+    { title: "Creative strategy", detail: "The thinking behind the campaigns: positioning, angles and messaging that make every channel perform." },
   ],
   skills: [
     "Interface design",
