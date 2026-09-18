@@ -67,7 +67,21 @@ function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6">
+      <section className="mx-auto mt-20 max-w-6xl px-6">
+        <div className="hairline pt-6">
+          <h2 className="eyebrow">What I do</h2>
+        </div>
+        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          {profile.services.map((s) => (
+            <div key={s.title}>
+              <h3 className="font-display text-2xl">{s.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto mt-20 max-w-6xl px-6">
         <div className="hairline flex items-baseline justify-between pt-6">
           <h2 className="eyebrow">Selected work</h2>
           <Link
