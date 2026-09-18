@@ -35,7 +35,7 @@ function WorkIndex() {
         <div className="hairline pt-6">
           <h2 className="eyebrow">What I do</h2>
         </div>
-        <div className="mt-12 grid gap-10 sm:grid-cols-3">
+        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {profile.services.map((s) => (
             <div key={s.title}>
               <h3 className="font-display text-2xl">{s.title}</h3>
