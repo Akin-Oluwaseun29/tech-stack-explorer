@@ -8,8 +8,8 @@ export const profile = {
   tagline:
     "I plan and run performance and lifecycle campaigns that turn first clicks into loyal, paying customers — measured and improved at every step.",
   email: "hello@example.com",
-  // SAMPLE LINK — replace with your real Calendly event page.
-  bookingUrl: "https://calendly.com/your-name/intro-call",
+  // Real Calendly event page (pulled from the connected Calendly account).
+  bookingUrl: "https://calendly.com/jattoleeakinkuade/45min",
   bookingLabel: "Book a 30-minute call",
   available: "Available for select freelance work",
   intro: [
