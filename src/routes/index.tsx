@@ -101,8 +101,17 @@ function Home() {
         </div>
       </section>
 
-      <section className="mx-auto mt-20 max-w-6xl px-6">
-        <div className="hairline bg-secondary/40 p-8 sm:p-10">
+      <section className="mx-auto mt-20 max-w-6xl px-6 pb-24">
+        <p className="eyebrow">Contact</p>
+        <h2 className="mt-5 max-w-3xl font-display text-5xl leading-[1.05] tracking-tight sm:text-6xl">
+          Let's talk about your project
+        </h2>
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
+          {profile.available}. Send a note with what you're building, your timeline and
+          roughly what you have to spend, and I'll reply within two working days.
+        </p>
+
+        <div className="hairline mt-16 bg-secondary/40 p-8 sm:p-10">
           <h2 className="eyebrow">Book a call</h2>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
             Want to talk it through first? Pick a time that suits you — a quick
@@ -116,6 +125,38 @@ function Home() {
           >
             {profile.bookingLabel} ↗
           </a>
+        </div>
+
+        <div className="mt-12 grid gap-12 sm:grid-cols-2">
+          <div className="hairline pt-6">
+            <h2 className="eyebrow">Email</h2>
+            <a
+              href={`mailto:${profile.email}`}
+              className="mt-3 block font-display text-3xl transition-colors hover:text-primary sm:text-4xl"
+            >
+              {profile.email}
+            </a>
+            <p className="mt-4 text-sm text-muted-foreground">{profile.location}</p>
+          </div>
+
+          <div className="hairline pt-6">
+            <h2 className="eyebrow">Elsewhere</h2>
+            <ul className="mt-4 divide-y divide-border">
+              {profile.socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="flex items-center justify-between py-3 text-sm transition-colors hover:text-primary"
+                  >
+                    {s.label}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
     </>
