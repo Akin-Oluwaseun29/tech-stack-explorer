@@ -4,11 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design system: warm charcoal + amber editorial portfolio.
- * All colors use oklch. Add new colors to :root and register them
- * in @theme inline as --color-<name>.
- */
+/* Akin Oluwaseun — editorial growth marketing design system. */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 2px);
@@ -16,9 +12,9 @@
   --radius-lg: calc(var(--radius) + 2px);
   --radius-xl: calc(var(--radius) + 6px);
 
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-sans: "DM Sans", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Inter", system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -44,39 +40,30 @@
 }
 
 :root {
-  --radius: 0.25rem;
-
-  /* Warm near-black paper */
-  --background: oklch(0.17 0.011 60);
-  --foreground: oklch(0.95 0.008 85);
-
-  --surface: oklch(0.22 0.012 62);
-  --surface-foreground: oklch(0.95 0.008 85);
-
-  --card: oklch(0.22 0.012 62);
-  --card-foreground: oklch(0.95 0.008 85);
-  --popover: oklch(0.22 0.012 62);
-  --popover-foreground: oklch(0.95 0.008 85);
-
-  /* Amber */
-  --primary: oklch(0.76 0.15 65);
-  --primary-foreground: oklch(0.19 0.014 60);
-
-  --secondary: oklch(0.27 0.013 62);
-  --secondary-foreground: oklch(0.95 0.008 85);
-
-  --muted: oklch(0.25 0.012 62);
-  --muted-foreground: oklch(0.68 0.014 75);
-
-  --accent: oklch(0.76 0.15 65);
-  --accent-foreground: oklch(0.19 0.014 60);
+  --radius: 0.3125rem;
+  --background: oklch(0.955 0.006 85);
+  --foreground: oklch(0.19 0 0);
+  --surface: oklch(0.925 0.006 85);
+  --surface-foreground: oklch(0.19 0 0);
+  --card: oklch(0.955 0.006 85);
+  --card-foreground: oklch(0.19 0 0);
+  --popover: oklch(0.955 0.006 85);
+  --popover-foreground: oklch(0.19 0 0);
+  --primary: oklch(0.31 0.075 25);
+  --primary-foreground: oklch(0.955 0.006 85);
+  --secondary: oklch(0.19 0 0);
+  --secondary-foreground: oklch(0.955 0.006 85);
+  --muted: oklch(0.91 0.005 85);
+  --muted-foreground: oklch(0.51 0.005 80);
+  --accent: oklch(0.31 0.075 25);
+  --accent-foreground: oklch(0.955 0.006 85);
 
   --destructive: oklch(0.6 0.19 25);
   --destructive-foreground: oklch(0.97 0.005 85);
 
-  --border: oklch(0.31 0.012 62);
-  --input: oklch(0.31 0.012 62);
-  --ring: oklch(0.76 0.15 65);
+  --border: oklch(0.86 0.006 85);
+  --input: oklch(0.86 0.006 85);
+  --ring: oklch(0.31 0.075 25);
 }
 
 @layer base {
@@ -95,6 +82,10 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  h1, h2, h3 {
+    letter-spacing: -0.035em;
+  }
+
   ::selection {
     background-color: var(--color-primary);
     color: var(--color-primary-foreground);
@@ -103,10 +94,44 @@
 
 @utility eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-muted-foreground);
+  color: var(--color-primary);
+}
+
+@utility page-shell {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+@utility section-space {
+  padding-block: 8rem;
+}
+
+@utility reveal-up {
+  animation: reveal-up 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .page-shell { padding-inline: 1.25rem; }
+  .section-space { padding-block: 5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @utility hairline {

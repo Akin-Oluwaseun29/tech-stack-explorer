@@ -15,11 +15,11 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           width={1408}
           height={1056}
           loading={index === 0 ? undefined : "lazy"}
-          className="aspect-4/3 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className="aspect-4/3 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
         />
       </div>
       <div className="mt-5 flex items-baseline justify-between gap-4">
-        <h3 className="font-display text-2xl leading-tight transition-colors group-hover:text-primary">
+        <h3 className="font-display text-2xl font-semibold leading-tight transition-colors group-hover:text-primary sm:text-3xl">
           {project.title}
         </h3>
         <span className="eyebrow shrink-0">{project.year}</span>

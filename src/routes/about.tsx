@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { profile } from "@/data/profile";
-import portrait from "@/assets/portrait.jpg";
+import portrait from "@/assets/akin-portrait.jpg";
 
 const description = `About ${profile.name} — ${profile.role} based in ${profile.location}.`;
 
@@ -11,6 +11,8 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: description },
       { property: "og:title", content: `About — ${profile.name}` },
       { property: "og:description", content: description },
+      { property: "og:type", content: "profile" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "/about" },
     ],
     links: [{ rel: "canonical", href: "/about" }],
@@ -20,17 +22,15 @@ export const Route = createFileRoute("/about")({
 
 function About() {
   return (
-    <section className="mx-auto max-w-6xl px-6 pt-24 sm:pt-32">
-      <p className="eyebrow">About</p>
-      <h1 className="mt-5 max-w-3xl font-display text-5xl leading-[1.05] tracking-tight sm:text-6xl">
-        {profile.role}, based in {profile.location}
-      </h1>
+    <section className="page-shell section-space">
+      <p className="eyebrow">01 — About</p>
+      <h1 className="mt-7 max-w-4xl font-display text-5xl font-semibold uppercase leading-[1.04] sm:text-7xl">The marketer<br />behind the campaigns.</h1>
 
-      <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_20rem]">
+      <div className="mt-20 grid gap-14 lg:grid-cols-[1fr_26rem]">
         <div className="hairline pt-6">
           <div className="max-w-2xl space-y-6">
             {profile.intro.map((p) => (
-              <p key={p} className="text-base leading-relaxed text-muted-foreground">
+              <p key={p} className="text-lg leading-8 text-muted-foreground">
                 {p}
               </p>
             ))}
@@ -58,22 +58,23 @@ function About() {
 
           <Link
             to="/contact"
-            className="mt-16 inline-flex border-b border-primary pb-1 text-sm text-primary"
+              className="mt-16 inline-flex border-b border-primary pb-1 text-sm font-semibold uppercase tracking-[0.08em] text-primary"
           >
             Work with me
           </Link>
         </div>
 
-        <div>
+        <figure>
           <img
             src={portrait}
             alt={`Portrait of ${profile.name}`}
             width={1200}
             height={1504}
             loading="lazy"
-            className="w-full bg-surface object-cover"
+            className="aspect-4/5 w-full border border-border bg-surface object-cover"
           />
-        </div>
+          <figcaption className="mt-4 flex flex-col gap-1 text-xs font-semibold uppercase tracking-[0.1em]"><span>Akin Oluwaseun</span><span className="text-muted-foreground">Growth marketer / direct response</span></figcaption>
+        </figure>
       </div>
     </section>
   );

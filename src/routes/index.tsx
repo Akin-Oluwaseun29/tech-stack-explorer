@@ -1,8 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 import { profile } from "@/data/profile";
 import { featuredProjects } from "@/data/projects";
-import { ProjectCard } from "@/components/project-card";
-import portrait from "@/assets/portrait.jpg";
+import portrait from "@/assets/akin-portrait.jpg";
+import { Button } from "@/components/ui/button";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+
+const approaches = [
+  ["Understand", "Clarify the business, the customer, the offer and the real commercial target."],
+  ["Diagnose", "Find where attention, intent or revenue is leaking across the customer journey."],
+  ["Strategize", "Build the message, channel and conversion plan around the highest-leverage opportunity."],
+  ["Launch", "Turn the strategy into campaigns, creative and lifecycle experiences that can be tested."],
+  ["Measure", "Read the signals that matter to the business—not vanity metrics in isolation."],
+  ["Optimize", "Scale what compounds, repair what stalls and keep learning close to execution."],
+] as const;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -11,20 +22,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: profile.tagline },
       { property: "og:title", content: `${profile.name} — ${profile.role}` },
       { property: "og:description", content: profile.tagline },
-      { property: "og:url", content: "/" },
-    ],
-    links: [{ rel: "canonical", href: "/" }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: profile.name,
-          jobTitle: profile.role,
-          email: `mailto:${profile.email}`,
-        }),
-      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,
@@ -33,129 +32,107 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <section className="mx-auto max-w-6xl px-6 pt-24 pb-20 text-center sm:pt-32">
-        <img
-          src={portrait}
-          alt={`Portrait of ${profile.name}`}
-          className="mx-auto h-48 w-48 rounded-full object-cover sm:h-56 sm:w-56"
-        />
-        <p className="eyebrow mt-10">{profile.available}</p>
-        <h1 className="mx-auto mt-6 max-w-4xl font-display text-5xl leading-[1.05] tracking-tight sm:text-7xl lg:text-8xl">
-          {profile.role.split("&").map((part, i) => (
-            <span key={part}>
-              {i > 0 && <span className="italic text-primary"> &amp; </span>}
-              {part.trim()}
-            </span>
-          ))}
-        </h1>
-        <p className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-muted-foreground">
-          {profile.tagline}
-        </p>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <Link
-            to="/work"
-            className="rounded-full bg-primary px-8 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-80"
-          >
-            See my works
-          </Link>
-          <Link
-            to="/contact"
-            className="rounded-full border border-border px-8 py-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary"
-          >
-            Contact me
-          </Link>
-        </div>
-      </section>
-
-      <section className="mx-auto mt-20 max-w-6xl px-6">
-        <div className="hairline pt-6">
-          <h2 className="eyebrow">What I do</h2>
-        </div>
-        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {profile.services.map((s) => (
-            <div key={s.title}>
-              <h3 className="font-display text-2xl">{s.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.detail}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto mt-20 max-w-6xl px-6">
-        <div className="hairline flex items-baseline justify-between pt-6">
-          <h2 className="eyebrow">Selected work</h2>
-          <Link
-            to="/work"
-            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            All projects
-          </Link>
-        </div>
-
-        <div className="mt-12 grid gap-16 sm:grid-cols-2">
-          {featuredProjects.map((project, i) => (
-            <div key={project.slug} className={i === 0 ? "sm:col-span-2" : undefined}>
-              <ProjectCard project={project} index={i} />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto mt-20 max-w-6xl px-6 pb-24">
-        <p className="eyebrow">Contact</p>
-        <h2 className="mt-5 max-w-3xl font-display text-5xl leading-[1.05] tracking-tight sm:text-6xl">
-          Let's talk about your project
-        </h2>
-        <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
-          {profile.available}. Send a note with what you're building, your timeline and
-          roughly what you have to spend, and I'll reply within two working days.
-        </p>
-
-        <div className="hairline mt-16 bg-secondary/40 p-8 sm:p-10">
-          <h2 className="eyebrow">Book a call</h2>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
-            Want to talk it through first? Pick a time that suits you — a quick
-            30 minutes is enough to see if we're a good fit.
-          </p>
-          <a
-            href={profile.bookingUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="mt-6 inline-block rounded-full bg-primary px-8 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-          >
-            {profile.bookingLabel} ↗
-          </a>
-        </div>
-
-        <div className="mt-12 grid gap-12 sm:grid-cols-2">
-          <div className="hairline pt-6">
-            <h2 className="eyebrow">Email</h2>
-            <a
-              href={`mailto:${profile.email}`}
-              className="mt-3 block font-display text-3xl transition-colors hover:text-primary sm:text-4xl"
-            >
-              {profile.email}
-            </a>
-            <p className="mt-4 text-sm text-muted-foreground">{profile.location}</p>
+      <section className="page-shell grid min-h-[calc(100vh-5rem)] items-center gap-16 py-16 lg:grid-cols-[1.45fr_0.75fr] lg:py-20">
+        <div className="reveal-up">
+          <p className="eyebrow">Growth marketing × direct response</p>
+          <h1 className="mt-7 max-w-4xl font-display text-[2.75rem] font-bold leading-[1.02] sm:text-6xl lg:text-7xl">
+            I turn attention into customers — and customers into repeat revenue.
+          </h1>
+          <p className="mt-7 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">{profile.tagline}</p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Button asChild size="lg"><Link to="/work">See my work <ArrowRight /></Link></Button>
+            <Button asChild size="lg" variant="outline"><Link to="/contact">Contact me</Link></Button>
           </div>
+        </div>
+        <figure className="reveal-up relative mx-auto w-full max-w-[430px] lg:mr-0">
+          <span className="absolute -left-5 top-8 z-10 bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground">01</span>
+          <div className="border border-border bg-surface p-2">
+            <img src={portrait} alt="Akin Oluwaseun" width={1200} height={1500} className="aspect-4/5 w-full object-cover" />
+          </div>
+          <figcaption className="mt-4 flex justify-between gap-4 text-xs font-semibold uppercase tracking-[0.1em]">
+            <span>Akin Oluwaseun</span><span className="text-muted-foreground">Growth marketer / direct response</span>
+          </figcaption>
+        </figure>
+      </section>
 
-          <div className="hairline pt-6">
-            <h2 className="eyebrow">Elsewhere</h2>
-            <ul className="mt-4 divide-y divide-border">
-              {profile.socials.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="flex items-center justify-between py-3 text-sm transition-colors hover:text-primary"
-                  >
-                    {s.label}
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+      <section className="bg-secondary text-secondary-foreground">
+        <div className="page-shell section-space">
+          <p className="eyebrow">01 — Philosophy</p>
+          <div className="mt-12 max-w-5xl space-y-5 font-display text-4xl font-semibold leading-[1.08] sm:text-6xl">
+            <p>Good marketing gets attention.</p>
+            <p className="text-secondary-foreground/50">Great marketing gives attention somewhere to go.</p>
+            <p><span className="text-primary">That’s where</span> strategy, messaging, offers and conversion come together.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" className="page-shell section-space scroll-mt-24">
+        <p className="eyebrow">02 — Services</p>
+        <div className="mt-6 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <h2 className="max-w-xl font-display text-4xl font-semibold leading-[1.08] sm:text-6xl">Built around the whole conversion journey.</h2>
+          <p className="max-w-sm text-base leading-7 text-muted-foreground">Strategy is only useful when it changes what the customer sees, feels and does next.</p>
+        </div>
+        <div className="mt-16 grid border-l border-t border-border sm:grid-cols-2">
+          {profile.services.map((service, index) => (
+            <article key={service.title} className="group min-h-72 border-b border-r border-border p-7 transition-colors duration-300 hover:bg-secondary hover:text-secondary-foreground sm:p-9">
+              <p className="eyebrow">{String(index + 1).padStart(2, "0")}</p>
+              <h3 className="mt-16 font-display text-3xl font-semibold sm:text-4xl">{service.title}</h3>
+              <p className="mt-4 max-w-md text-base leading-7 text-muted-foreground transition-colors group-hover:text-secondary-foreground/70">{service.detail}</p>
+              <ArrowRight className="mt-7 text-primary transition-transform group-hover:translate-x-2" aria-hidden="true" />
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-secondary text-secondary-foreground">
+        <div className="page-shell section-space">
+          <p className="eyebrow">03 — Selected work</p>
+          <h2 className="mt-6 max-w-2xl font-display text-4xl font-semibold leading-[1.08] sm:text-6xl">Strategy made visible through the work.</h2>
+          <div className="mt-20 space-y-28">
+            {featuredProjects.map((project, index) => (
+              <article key={project.slug} className="grid items-center gap-10 lg:grid-cols-12">
+                <Link to="/work/$slug" params={{ slug: project.slug }} className={`group overflow-hidden bg-surface lg:col-span-7 ${index % 2 ? "lg:order-2" : ""}`}>
+                  <img src={project.image} alt={project.imageAlt} className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.025] ${index === 1 ? "aspect-[5/6]" : "aspect-[4/3]"}`} />
+                </Link>
+                <div className="lg:col-span-5 lg:px-8">
+                  <p className="eyebrow">{String(index + 1).padStart(2, "0")} — {project.client}</p>
+                  <p className="mt-5 text-sm text-secondary-foreground/55">{project.tags.join(" / ")}</p>
+                  <h3 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">{project.title}</h3>
+                  <p className="mt-6 text-base leading-7 text-secondary-foreground/65">{project.summary}</p>
+                  <Link to="/work/$slug" params={{ slug: project.slug }} className="mt-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors hover:text-primary">View case study <ArrowRight className="size-4" /></Link>
+                </div>
+              </article>
+            ))}
+          </div>
+          <Button asChild variant="outline" size="lg" className="mt-20 border-secondary-foreground text-secondary-foreground hover:bg-background hover:text-foreground"><Link to="/work">View all work <ArrowRight /></Link></Button>
+        </div>
+      </section>
+
+      <section className="page-shell section-space">
+        <p className="eyebrow">04 — Approach</p>
+        <div className="mt-6 grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+          <h2 className="max-w-lg font-display text-4xl font-semibold leading-[1.08] sm:text-6xl">A clear path from problem to growth.</h2>
+          <Accordion type="single" collapsible className="border-t border-border">
+            {approaches.map(([title, detail], index) => (
+              <AccordionItem value={title} key={title}>
+                <AccordionTrigger className="py-7 hover:no-underline">
+                  <span className="flex items-baseline gap-6 text-left"><span className="eyebrow">{String(index + 1).padStart(2, "0")}</span><span className="font-display text-2xl font-semibold uppercase sm:text-3xl">{title}</span></span>
+                </AccordionTrigger>
+                <AccordionContent className="pl-14 text-base leading-7 text-muted-foreground">{detail}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
+      <section id="contact" className="bg-secondary text-secondary-foreground">
+        <div className="page-shell section-space">
+          <p className="eyebrow">05 — Contact</p>
+          <h2 className="mt-8 max-w-4xl font-display text-5xl font-semibold leading-[1.04] sm:text-7xl">Have a growth problem worth solving?</h2>
+          <p className="mt-7 max-w-xl text-lg leading-8 text-secondary-foreground/65">Bring the business challenge. We’ll work out where strategy, message and execution need to meet.</p>
+          <div className="mt-12 flex flex-wrap gap-4">
+            <Button asChild size="lg" className="bg-primary hover:bg-background hover:text-foreground"><a href={profile.bookingUrl} target="_blank" rel="noreferrer noopener">Book a 30-minute call <ArrowRight /></a></Button>
+            <Button asChild size="lg" variant="outline" className="border-secondary-foreground text-secondary-foreground hover:bg-background hover:text-foreground"><a href={`mailto:${profile.email}`}>Email me</a></Button>
           </div>
         </div>
       </section>

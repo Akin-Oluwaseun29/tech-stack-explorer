@@ -23,6 +23,7 @@ export const Route = createFileRoute("/work/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: project.summary },
         { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
         { property: "og:url", content: `/work/${params.slug}` },
       ],
       links: [{ rel: "canonical", href: `/work/${params.slug}` }],
@@ -37,12 +38,12 @@ function ProjectDetail() {
   const next = projects[(index + 1) % projects.length];
 
   return (
-    <article className="mx-auto max-w-6xl px-6 pt-24 sm:pt-32">
+    <article className="page-shell section-space">
       <Link to="/work" className="eyebrow transition-colors hover:text-foreground">
         ← Work
       </Link>
 
-      <h1 className="mt-6 max-w-3xl font-display text-5xl leading-[1.05] tracking-tight sm:text-6xl">
+      <h1 className="mt-7 max-w-4xl font-display text-5xl font-semibold leading-[1.04] sm:text-7xl">
         {project.title}
       </h1>
       <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
@@ -54,7 +55,7 @@ function ProjectDetail() {
         alt={project.imageAlt}
         width={1408}
         height={1056}
-        className="mt-14 aspect-4/3 w-full bg-surface object-cover"
+        className="mt-16 aspect-4/3 w-full bg-surface object-cover"
       />
 
       <div className="mt-16 grid gap-14 lg:grid-cols-[18rem_1fr]">
@@ -104,7 +105,7 @@ function ProjectDetail() {
           <Link
             to="/work/$slug"
             params={{ slug: next.slug }}
-            className="mt-3 inline-block font-display text-4xl transition-colors hover:text-primary sm:text-5xl"
+            className="mt-3 inline-block font-display text-4xl font-semibold transition-colors hover:text-primary sm:text-5xl"
           >
             {next.title}
           </Link>
