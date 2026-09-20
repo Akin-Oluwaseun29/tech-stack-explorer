@@ -1,10 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { profile } from "@/data/profile";
+import { Button } from "@/components/ui/button";
 
 const links = [
-  { to: "/work", label: "Work" },
   { to: "/about", label: "About" },
+  { to: "/#services", label: "Services" },
+  { to: "/work", label: "Work" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -12,23 +14,26 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <Link to="/" className="font-display text-xl tracking-tight">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
+      <div className="page-shell flex h-20 items-center justify-between">
+        <Link to="/" className="font-display text-sm font-bold uppercase tracking-[0.08em]">
           {profile.name}
         </Link>
 
-        <nav className="hidden items-center gap-8 sm:flex">
+        <nav className="hidden items-center gap-7 md:flex">
           {links.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-              activeProps={{ className: "text-sm text-foreground" }}
+              className="text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground transition-colors hover:text-primary"
+              activeProps={{ className: "text-xs font-semibold uppercase tracking-[0.08em] text-primary" }}
             >
               {l.label}
             </Link>
           ))}
+          <Button asChild size="default" className="ml-2 uppercase tracking-[0.06em]">
+            <a href={profile.bookingUrl} target="_blank" rel="noreferrer noopener">Let's talk →</a>
+          </Button>
         </nav>
 
         <button
@@ -36,14 +41,14 @@ export function SiteHeader() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label="Toggle menu"
-          className="eyebrow sm:hidden"
+          className="eyebrow md:hidden"
         >
           {open ? "Close" : "Menu"}
         </button>
       </div>
 
       {open && (
-        <nav className="border-t border-border/60 px-6 py-4 sm:hidden">
+        <nav className="border-t border-border px-5 py-5 md:hidden">
           <ul className="flex flex-col gap-3">
             {links.map((l) => (
               <li key={l.to}>

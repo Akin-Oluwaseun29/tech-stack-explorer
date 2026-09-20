@@ -10,6 +10,8 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: description },
       { property: "og:title", content: `Contact — ${profile.name}` },
       { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "/contact" },
     ],
     links: [{ rel: "canonical", href: "/contact" }],
@@ -19,17 +21,17 @@ export const Route = createFileRoute("/contact")({
 
 function Contact() {
   return (
-    <section className="mx-auto max-w-6xl px-6 pt-24 sm:pt-32">
-      <p className="eyebrow">Contact</p>
-      <h1 className="mt-5 max-w-3xl font-display text-5xl leading-[1.05] tracking-tight sm:text-6xl">
-        Let's talk about your project
+    <section className="page-shell section-space">
+      <p className="eyebrow">01 — Contact</p>
+      <h1 className="mt-7 max-w-4xl font-display text-5xl font-semibold leading-[1.04] sm:text-7xl">
+        Have a growth problem worth solving?
       </h1>
       <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
         {profile.available}. Send a note with what you're building, your timeline and
         roughly what you have to spend, and I'll reply within two working days.
       </p>
 
-      <div className="hairline mt-16 bg-secondary/40 p-8 sm:p-10">
+      <div className="mt-16 bg-secondary p-8 text-secondary-foreground sm:p-12">
         <h2 className="eyebrow">Book a call</h2>
         <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
           Want to talk it through first? Pick a time that suits you — a quick
@@ -39,7 +41,7 @@ function Contact() {
           href={profile.bookingUrl}
           target="_blank"
           rel="noreferrer noopener"
-          className="mt-6 inline-block rounded-full bg-primary px-8 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          className="mt-7 inline-flex h-14 items-center rounded-md bg-primary px-7 text-sm font-semibold text-primary-foreground transition-colors hover:bg-background hover:text-foreground"
         >
           {profile.bookingLabel} ↗
         </a>

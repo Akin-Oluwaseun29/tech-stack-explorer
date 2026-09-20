@@ -1,55 +1,45 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
-import { ProjectCard } from "@/components/project-card";
 
-const description =
-  "Performance and lifecycle marketing projects — campaigns, funnels and retention work, start to finish.";
+const description = "Email, paid media and creative strategy case studies built around commercial outcomes.";
 
 export const Route = createFileRoute("/work/")({
-  head: () => ({
-    meta: [
-      { title: `Work — ${profile.name}` },
-      { name: "description", content: description },
-      { property: "og:title", content: `Work — ${profile.name}` },
-      { property: "og:description", content: description },
-      { property: "og:url", content: "/work" },
-    ],
-    links: [{ rel: "canonical", href: "/work" }],
-  }),
+  head: () => ({ meta: [
+    { title: `Work — ${profile.name}` }, { name: "description", content: description },
+    { property: "og:title", content: `Work — ${profile.name}` }, { property: "og:description", content: description },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
+  ]}),
   component: WorkIndex,
 });
 
 function WorkIndex() {
   return (
-    <section className="mx-auto max-w-6xl px-6 pt-24 sm:pt-32">
-      <p className="eyebrow">Work</p>
-      <h1 className="mt-5 max-w-3xl font-display text-5xl leading-[1.05] tracking-tight sm:text-6xl">
-        Projects, start to finish
-      </h1>
-      <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground">
-        {description}
-      </p>
-
-      <section className="mt-20">
-        <div className="hairline pt-6">
-          <h2 className="eyebrow">What I do</h2>
-        </div>
-        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {profile.services.map((s) => (
-            <div key={s.title}>
-              <h3 className="font-display text-2xl">{s.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.detail}</p>
-            </div>
+    <div>
+      <header className="page-shell section-space pb-16">
+        <p className="eyebrow">Selected work</p>
+        <h1 className="mt-7 max-w-4xl font-display text-5xl font-semibold leading-[1.04] sm:text-7xl">Campaigns designed to move people and numbers.</h1>
+        <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground">{description}</p>
+      </header>
+      <section className="page-shell pb-32">
+        <div className="space-y-28">
+          {projects.map((project, index) => (
+            <article key={project.slug} className="grid items-center gap-9 border-t border-border pt-10 lg:grid-cols-12">
+              <Link to="/work/$slug" params={{ slug: project.slug }} className={`group overflow-hidden bg-surface ${index % 3 === 1 ? "lg:col-span-5 lg:col-start-2" : "lg:col-span-7"} ${index % 2 ? "lg:order-2" : ""}`}>
+                <img src={project.image} alt={project.imageAlt} className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.025] ${index % 3 === 1 ? "aspect-[4/5]" : "aspect-[4/3]"}`} />
+              </Link>
+              <div className="lg:col-span-5 lg:px-8">
+                <p className="eyebrow">{String(index + 1).padStart(2, "0")} — {project.client}</p>
+                <p className="mt-4 text-sm text-muted-foreground">{project.tags.join(" / ")}</p>
+                <h2 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">{project.title}</h2>
+                <p className="mt-6 max-w-lg text-base leading-7 text-muted-foreground">{project.summary}</p>
+                <Link to="/work/$slug" params={{ slug: project.slug }} className="mt-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] hover:text-primary">View case study <ArrowRight className="size-4" /></Link>
+              </div>
+            </article>
           ))}
         </div>
       </section>
-
-      <div className="mt-20 grid gap-16 sm:grid-cols-2">
-        {projects.map((project, i) => (
-          <ProjectCard key={project.slug} project={project} index={i} />
-        ))}
-      </div>
-    </section>
+    </div>
   );
 }

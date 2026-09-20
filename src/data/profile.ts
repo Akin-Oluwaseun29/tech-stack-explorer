@@ -2,11 +2,11 @@
  * SAMPLE CONTENT — replace with your real details.
  */
 export const profile = {
-  name: "Your Name",
+  name: "Akin Oluwaseun",
   role: "Performance & Lifecycle Marketer",
   location: "Lagos, Nigeria",
   tagline:
-    "I plan and run performance and lifecycle campaigns that turn first clicks into loyal, paying customers — measured and improved at every step.",
+    "I connect strategy, messaging, media and lifecycle systems to turn demand into measurable, repeatable growth.",
   email: "hello@example.com",
   // Real Calendly event page (pulled from the connected Calendly account).
   bookingUrl: "https://calendly.com/jattoleeakinkuade/45min",
