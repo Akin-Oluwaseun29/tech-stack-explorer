@@ -38,9 +38,8 @@ export const profile = {
     { period: "2020 — 2022", title: "Junior designer", place: "Sample agency" },
   ],
   socials: [
-    { label: "Dribbble", href: "https://dribbble.com/" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/" },
-    { label: "GitHub", href: "https://github.com/" },
-    { label: "X", href: "https://x.com/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/akinoluwaseun" },
+    { label: "X", href: "https://www.x.com/akinoluwaseun" },
+    { label: "Instagram", href: "https://www.instagram.com/sir_jattolee" },
   ],
 };
