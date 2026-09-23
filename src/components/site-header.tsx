@@ -4,10 +4,10 @@ import { profile } from "@/data/profile";
 import { Button } from "@/components/ui/button";
 
 const links = [
-  { to: "/about", label: "About" },
-  { to: "/#services", label: "Services" },
-  { to: "/work", label: "Work" },
-  { to: "/contact", label: "Contact" },
+  { to: "/about", label: "About", hash: undefined },
+  { to: "/", label: "Services", hash: "services" },
+  { to: "/work", label: "Work", hash: undefined },
+  { to: "/contact", label: "Contact", hash: undefined },
 ] as const;
 
 export function SiteHeader() {
@@ -25,6 +25,7 @@ export function SiteHeader() {
             <Link
               key={l.to}
               to={l.to}
+              hash={l.hash}
               className="text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground transition-colors hover:text-primary"
               activeProps={{ className: "text-xs font-semibold uppercase tracking-[0.08em] text-primary" }}
             >
@@ -54,6 +55,7 @@ export function SiteHeader() {
               <li key={l.to}>
                 <Link
                   to={l.to}
+                  hash={l.hash}
                   onClick={() => setOpen(false)}
                   className="font-display text-2xl"
                 >
