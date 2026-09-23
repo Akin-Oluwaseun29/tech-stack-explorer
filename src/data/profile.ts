@@ -7,7 +7,7 @@ export const profile = {
   location: "Lagos, Nigeria",
   tagline:
     "I connect strategy, messaging, media and lifecycle systems to turn demand into measurable, repeatable growth.",
-  email: "hello@example.com",
+  email: "akin.oluwaseun17@gmail.com",
   // Real Calendly event page (pulled from the connected Calendly account).
   bookingUrl: "https://calendly.com/jattoleeakinkuade/45min",
   bookingLabel: "Book a 30-minute call",
