@@ -25,6 +25,7 @@ export const profile = {
     { title: "Email marketing", detail: "Campaigns and automated flows that nurture leads and bring customers back to buy again." },
     { title: "Copywriting", detail: "Clear, persuasive copy for ads, landing pages and emails — written to convert, not just to read." },
     { title: "Creative strategy", detail: "The thinking behind the campaigns: positioning, angles and messaging that make every channel perform." },
+    { title: "Conversion rate optimization", detail: "Testing and refining landing pages, funnels and offers so more of the traffic you already have turns into customers." },
   ],
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/akinoluwaseun" },
