@@ -87,7 +87,7 @@ function Home() {
       <section className="bg-secondary text-secondary-foreground">
         <div className="page-shell section-space">
           <p className="eyebrow">03 — Selected work</p>
-          <h2 className="mt-6 max-w-2xl font-display text-4xl font-semibold leading-[1.08] sm:text-6xl">Strategy made visible through the work.</h2>
+          <h2 className="mt-6 max-w-2xl font-display text-4xl font-semibold leading-[1.08] sm:text-6xl">Here are my successful growth marketing campaigns</h2>
           <div className="mt-20 space-y-28">
             {featuredProjects.map((project, index) => (
               <article key={project.slug} className="grid items-center gap-10 lg:grid-cols-12">
