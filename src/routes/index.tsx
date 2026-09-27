@@ -1,7 +1,8 @@
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { profile } from "@/data/profile";
-import { featuredProjects } from "@/data/projects";
+import { projects } from "@/data/projects";
 import portrait from "@/assets/akin-portrait.jpg";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
