@@ -26,21 +26,6 @@ export const profile = {
     { title: "Copywriting", detail: "Clear, persuasive copy for ads, landing pages and emails — written to convert, not just to read." },
     { title: "Creative strategy", detail: "The thinking behind the campaigns: positioning, angles and messaging that make every channel perform." },
   ],
-  skills: [
-    "Interface design",
-    "Design systems",
-    "Prototyping",
-    "User research",
-    "React",
-    "TypeScript",
-    "Tailwind CSS",
-    "Motion",
-  ],
-  experience: [
-    { period: "2024 — now", title: "Independent designer", place: "Sample studio name" },
-    { period: "2022 — 2024", title: "Product designer", place: "Sample company" },
-    { period: "2020 — 2022", title: "Junior designer", place: "Sample agency" },
-  ],
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/akinoluwaseun" },
     { label: "X", href: "https://www.x.com/akinoluwaseun" },
