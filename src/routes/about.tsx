@@ -36,22 +36,11 @@ function About() {
             ))}
           </div>
 
-          <h2 className="mt-16 eyebrow">Experience</h2>
-          <ul className="mt-6 divide-y divide-border">
-            {profile.experience.map((e) => (
-              <li key={e.period} className="flex flex-wrap items-baseline gap-x-6 gap-y-1 py-4">
-                <span className="eyebrow w-32 shrink-0">{e.period}</span>
-                <span className="font-display text-xl">{e.title}</span>
-                <span className="text-sm text-muted-foreground">{e.place}</span>
-              </li>
-            ))}
-          </ul>
-
           <h2 className="mt-16 eyebrow">Skills</h2>
           <ul className="mt-6 flex flex-wrap gap-2">
-            {profile.skills.map((s) => (
-              <li key={s} className="border border-border px-3 py-1.5 text-sm text-muted-foreground">
-                {s}
+            {profile.services.map((s) => (
+              <li key={s.title} className="border border-border px-3 py-1.5 text-sm text-muted-foreground">
+                {s.title}
               </li>
             ))}
           </ul>
