@@ -74,7 +74,7 @@ function Home() {
         </div>
         <div className="mt-16 grid border-l border-t border-border sm:grid-cols-2">
           {profile.services.map((service, index) => (
-            <article key={service.title} className="group min-h-72 border-b border-r border-border p-7 transition-colors duration-300 hover:bg-secondary hover:text-secondary-foreground sm:p-9">
+            <article key={service.title} className={`group min-h-72 border-b border-r border-border p-7 transition-colors duration-300 hover:bg-secondary hover:text-secondary-foreground sm:p-9 ${index === profile.services.length - 1 ? "sm:col-span-2" : ""}`}>
               <p className="eyebrow">{String(index + 1).padStart(2, "0")}</p>
               <h3 className="mt-16 font-display text-3xl font-semibold sm:text-4xl">{service.title}</h3>
               <p className="mt-4 max-w-md text-base leading-7 text-muted-foreground transition-colors group-hover:text-secondary-foreground/70">{service.detail}</p>
