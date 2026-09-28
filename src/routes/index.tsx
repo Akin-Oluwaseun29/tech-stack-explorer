@@ -31,6 +31,29 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+
+  const updateArrows = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    setCanPrev(el.scrollLeft > 4);
+    setCanNext(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
+  };
+
+  useEffect(() => {
+    updateArrows();
+  }, []);
+
+  const scrollByCard = (direction: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const card = el.querySelector("article");
+    const step = card ? card.clientWidth + 24 : el.clientWidth * 0.8;
+    el.scrollBy({ left: direction * step, behavior: "smooth" });
+  };
+
   return (
     <>
       <section className="page-shell grid min-h-[calc(100vh-5rem)] items-center gap-16 py-16 lg:grid-cols-[1.45fr_0.75fr] lg:py-20">
@@ -86,26 +109,44 @@ function Home() {
       </section>
 
       <section className="bg-secondary text-secondary-foreground">
-        <div className="page-shell section-space">
+        <div className="page-shell section-space pb-0">
           <p className="eyebrow">03 — Selected work</p>
-          <h2 className="mt-6 max-w-2xl font-display text-4xl font-semibold leading-[1.08] sm:text-6xl">Here are my successful growth marketing campaigns</h2>
-          <div className="mt-20 space-y-28">
-            {featuredProjects.map((project, index) => (
-              <article key={project.slug} className="grid items-center gap-10 lg:grid-cols-12">
-                <Link to="/work/$slug" params={{ slug: project.slug }} className={`group overflow-hidden bg-surface lg:col-span-7 ${index % 2 ? "lg:order-2" : ""}`}>
-                  <img src={project.image} alt={project.imageAlt} className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.025] ${index === 1 ? "aspect-[5/6]" : "aspect-[4/3]"}`} />
-                </Link>
-                <div className="lg:col-span-5 lg:px-8">
-                  <p className="eyebrow">{String(index + 1).padStart(2, "0")} — {project.client}</p>
-                  <p className="mt-5 text-sm text-secondary-foreground/55">{project.tags.join(" / ")}</p>
-                  <h3 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">{project.title}</h3>
-                  <p className="mt-6 text-base leading-7 text-secondary-foreground/65">{project.summary}</p>
-                  <Link to="/work/$slug" params={{ slug: project.slug }} className="mt-8 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors hover:text-primary">View case study <ArrowRight className="size-4" /></Link>
-                </div>
-              </article>
-            ))}
+          <div className="mt-6 flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
+            <h2 className="max-w-2xl font-display text-4xl font-semibold leading-[1.08] sm:text-6xl">Here are my successful growth marketing campaigns</h2>
+            <div className="flex shrink-0 gap-3">
+              <button type="button" aria-label="Previous case studies" onClick={() => scrollByCard(-1)} disabled={!canPrev} className="flex size-12 items-center justify-center border border-secondary-foreground/30 transition-colors duration-300 hover:border-primary hover:bg-primary disabled:cursor-not-allowed disabled:opacity-30">
+                <ArrowLeft className="size-5" aria-hidden="true" />
+              </button>
+              <button type="button" aria-label="Next case studies" onClick={() => scrollByCard(1)} disabled={!canNext} className="flex size-12 items-center justify-center border border-secondary-foreground/30 transition-colors duration-300 hover:border-primary hover:bg-primary disabled:cursor-not-allowed disabled:opacity-30">
+                <ArrowRight className="size-5" aria-hidden="true" />
+              </button>
+            </div>
           </div>
-          <Button asChild variant="outline" size="lg" className="mt-20 border-secondary-foreground text-secondary-foreground hover:bg-background hover:text-foreground"><Link to="/work">View all work <ArrowRight /></Link></Button>
+        </div>
+        <div
+          ref={trackRef}
+          onScroll={updateArrows}
+          className="mt-16 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-24 pl-[max(2rem,calc((100vw_-_1240px)/2_+_2rem))] pr-[max(2rem,calc((100vw_-_1240px)/2_+_2rem))] [scroll-padding-left:max(2rem,calc((100vw_-_1240px)/2_+_2rem))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {projects.map((project, index) => (
+            <article key={project.slug} className="w-[82vw] max-w-[540px] shrink-0 snap-start sm:w-[540px]">
+              <Link to="/work/$slug" params={{ slug: project.slug }} className="group block overflow-hidden bg-surface">
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  width={1280}
+                  height={960}
+                  loading={index === 0 ? undefined : "lazy"}
+                  className={`w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025] ${index % 2 ? "aspect-[4/5]" : "aspect-[4/3]"}`}
+                />
+              </Link>
+              <p className="eyebrow mt-7">{String(index + 1).padStart(2, "0")} — {project.client}</p>
+              <p className="mt-3 text-sm text-secondary-foreground/55">{project.tags.join(" / ")}</p>
+              <h3 className="mt-3 font-display text-3xl font-semibold leading-tight sm:text-4xl">{project.title}</h3>
+              <p className="mt-4 max-w-md text-base leading-7 text-secondary-foreground/65">{project.summary}</p>
+              <Link to="/work/$slug" params={{ slug: project.slug }} className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors hover:text-primary">View case study <ArrowRight className="size-4" /></Link>
+            </article>
+          ))}
         </div>
       </section>
 
