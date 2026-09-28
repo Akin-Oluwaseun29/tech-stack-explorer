@@ -126,7 +126,7 @@ function Home() {
         <div
           ref={trackRef}
           onScroll={updateArrows}
-          className="mt-16 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-24 pl-[max(2rem,calc((100vw-1240px)/2+2rem))] pr-[max(2rem,calc((100vw-1240px)/2+2rem))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="mt-16 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-24 pl-[max(2rem,calc((100vw_-_1240px)/2_+_2rem))] pr-[max(2rem,calc((100vw_-_1240px)/2_+_2rem))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {projects.map((project, index) => (
             <article key={project.slug} className="w-[82vw] max-w-[540px] shrink-0 snap-start sm:w-[540px]">
