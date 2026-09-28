@@ -93,7 +93,7 @@ function Home() {
       <section id="services" className="page-shell section-space scroll-mt-24">
         <p className="eyebrow">02 — Services</p>
         <div className="mt-6">
-          <h2 className="max-w-xl font-display text-4xl font-semibold leading-[1.08] sm:text-6xl">Here are the marketing dots I connect businesses</h2>
+          <h2 className="max-w-xl font-display text-4xl font-semibold leading-[1.08] sm:text-6xl">Here are the marketing dots I connect for businesses</h2>
         </div>
         <div className="mt-16 grid border-l border-t border-border sm:grid-cols-2">
           {profile.services.map((service, index) => (
